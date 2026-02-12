@@ -1,0 +1,259 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ETTORE ❤️ PAMELA</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#ffd1dc;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+  transition:background 1s ease;
+}
+
+/* BACKGROUND PULSE */
+.pulse-bg{
+  animation:pulse 1.8s infinite alternate;
+}
+@keyframes pulse{
+  from{background:#ffd1dc;}
+  to{background:#ff9ec4;}
+}
+
+/* FLOATING ELEMENTS */
+.float{
+  position:fixed;
+  bottom:-40px;
+  pointer-events:none;
+  animation: rise linear forwards;
+  white-space:nowrap;
+}
+
+@keyframes rise{
+  0%{transform:translateY(0);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:1;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  z-index:5;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.media{
+  width:350px;
+  height:350px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+/* BUTTONS */
+button{
+  padding:12px 18px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  margin:5px;
+  font-size:16px;
+}
+.primary{background:#ff2d6f;color:white}
+.secondary{background:white}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:10px;
+  height:16px;
+  animation: fall linear forwards;
+  z-index:1000;
+}
+@keyframes fall{
+  to{ transform: translateY(110vh) rotate(720deg); }
+}
+
+/* DRAMATIC DATE TEXT */
+.date-text{
+  font-size:40px;
+  font-weight:900;
+  color:#ff2d6f;
+  text-shadow:0 0 15px pink, 0 0 25px hotpink;
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow{
+  from{ text-shadow:0 0 10px pink;}
+  to{ text-shadow:0 0 25px hotpink;}
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+<h1 id="title">Will you be my Valentine? 🌹</h1>
+<div id="stage"></div>
+
+<button id="musicBtn">🔊</button><br><br>
+
+<button class="primary" id="yesBtn">Si 💖</button>
+<button class="secondary" id="noBtn">No</button>
+</main>
+
+<!-- PUT YOUR MP3 FILE IN SAME FOLDER -->
+<audio id="bgMusic" src="future-husband.mp3" loop></audio>
+
+<script>
+const FILES={
+  image1:"image1.jpeg",
+  image2:"image2.jpeg",
+  image3:"image3.jpeg",
+  image5:"image5.jpeg",
+  image6:"image6.jpeg",
+  video1:"video1.mp4",
+  video2:"video2.mp4"
+};
+
+const stage=document.getElementById("stage");
+const title=document.getElementById("title");
+const music=document.getElementById("bgMusic");
+
+let noCount=0;
+let lastLeft=0;
+
+/* CLEAN FLOAT SPAWN */
+function spawnFloat(){
+  const el=document.createElement("div");
+  el.className="float";
+
+  if(Math.random()>0.5){
+    el.textContent="❤️";
+    el.style.fontSize=(18+Math.random()*20)+"px";
+  }else{
+    el.textContent="ETTORE ❤️ PAMELA";
+    el.style.fontWeight="700";
+    el.style.color="#b3002d";
+    el.style.fontSize="18px";
+  }
+
+  let newLeft=Math.random()*100;
+  while(Math.abs(newLeft-lastLeft)<15){
+    newLeft=Math.random()*100;
+  }
+  lastLeft=newLeft;
+
+  el.style.left=newLeft+"vw";
+  el.style.animationDuration=(8+Math.random()*5)+"s";
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),13000);
+}
+setInterval(spawnFloat,800);
+
+/* CONFETTI BURST */
+function confettiBurst(count=250){
+  for(let i=0;i<count;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+  }
+}
+
+/* HEART EXPLOSION */
+function heartExplosion(){
+  for(let i=0;i<60;i++){
+    const heart=document.createElement("div");
+    heart.textContent="💗";
+    heart.style.position="fixed";
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.fontSize="20px";
+    heart.style.transform=`translate(-50%,-50%) rotate(${Math.random()*360}deg)`;
+    heart.style.transition="all 1s ease-out";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.style.left=(50 + (Math.random()*60-30))+"vw";
+      heart.style.top=(50 + (Math.random()*60-30))+"vh";
+      heart.style.opacity="0";
+    },10);
+
+    setTimeout(()=>heart.remove(),1000);
+  }
+}
+
+/* MEDIA */
+function showImage(src){
+  stage.innerHTML="";
+  const img=document.createElement("img");
+  img.className="media";
+  img.src=src;
+  stage.appendChild(img);
+}
+
+function showVideo(src){
+  stage.innerHTML="";
+  const v=document.createElement("video");
+  v.className="media";
+  v.src=src;
+  v.autoplay=true;
+  v.muted=true;
+  v.loop=true;
+  v.playsInline=true;
+  v.controls=true;
+  stage.appendChild(v);
+}
+
+/* MUSIC */
+document.getElementById("musicBtn").onclick=()=>{
+  if(music.paused){ music.play(); }
+  else{ music.pause(); }
+};
+
+/* YES FLOW */
+document.getElementById("yesBtn").onclick=()=>{
+  title.innerHTML="YAYYYYY 💖<br><span class='date-text'>IT'S A DATE!!! 💗💗💗</span>";
+  showImage(FILES.image3);
+
+  document.body.classList.add("pulse-bg");
+
+  confettiBurst();
+  setTimeout(()=>confettiBurst(150),700);
+  setTimeout(()=>confettiBurst(120),1400);
+
+  heartExplosion();
+};
+
+/* NO FLOW */
+document.getElementById("noBtn").onclick=()=>{
+  noCount++;
+  if(noCount===1){ title.textContent="R U SURE???"; showImage(FILES.image2); return;}
+  if(noCount===2){ title.textContent="U MIGHT REGRET IT?"; showImage(FILES.image5); return;}
+  if(noCount===3){ title.textContent="YOU KNOW YOU LOVE MY NOSEY AND…"; showImage(FILES.image6); return;}
+  if(noCount===4){ title.textContent="MY FOOTSIES."; showVideo(FILES.video2); return;}
+  title.textContent="INVALID COGLIONE! TRY AGAIN 🔪";
+  showImage(FILES.image1);
+};
+
+/* START */
+showVideo(FILES.video1);
+</script>
+
+</body>
+</html>
