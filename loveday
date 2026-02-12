@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ETTORE loves PANGGA 💖</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#ffd1dc;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+.float{
+  position:fixed;
+  bottom:-40px;
+  pointer-events:none;
+  animation: rise linear forwards;
+  white-space:nowrap;
+}
+@keyframes rise{
+  0%{opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  z-index:5;
+}
+
+.media{
+  width:350px;
+  height:350px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+button{
+  padding:12px 18px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  margin:5px;
+  font-size:16px;
+}
+.primary{background:#ff2d6f;color:white}
+.secondary{background:white}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+<h1 id="title">Will you be my Valentine? 🌹</h1>
+<div id="stage"></div>
+
+<button id="musicBtn">🔊</button><br><br>
+
+<button class="primary" id="yesBtn">Si 💖</button>
+<button class="secondary" id="noBtn">No</button>
+</main>
+
+<div id="yt-player" style="position:absolute; left:-9999px;"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const FILES={
+  image1:"image1.jpeg",
+  image2:"image2.jpeg",
+  image3:"image3.jpeg",
+  image5:"image5.jpeg",
+  image6:"image6.jpeg",
+  video1:"video1.mp4",
+  video2:"video2.mp4"
+};
+
+let player;
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player("yt-player",{
+    videoId:"fAJAuZ5FmDI",
+    playerVars:{
+      autoplay:0,
+      controls:0,
+      loop:1,
+      playlist:"fAJAuZ5FmDI"
+    }
+  });
+}
+
+document.getElementById("musicBtn").onclick=()=>{
+  if(!player)return;
+  if(player.getPlayerState()===1){player.pauseVideo();}
+  else{player.playVideo();}
+};
+
+/* Floating clean */
+let lastLeft=0;
+function spawnFloat(){
+  const el=document.createElement("div");
+  el.className="float";
+  el.textContent=Math.random()>0.5?"❤️":"ETTORE loves PANGGA 💖";
+
+  let newLeft=Math.random()*100;
+  while(Math.abs(newLeft-lastLeft)<15){
+    newLeft=Math.random()*100;
+  }
+  lastLeft=newLeft;
+
+  el.style.left=newLeft+"vw";
+  el.style.fontSize=(18+Math.random()*20)+"px";
+  el.style.animationDuration=(8+Math.random()*5)+"s";
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),13000);
+}
+setInterval(spawnFloat,800);
+
+/* media + flow identical to local version */
+</script>
+</body>
+</html>
